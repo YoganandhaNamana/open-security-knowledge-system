@@ -3,18 +3,19 @@ Specification 001: Frontend ↔ Backend Integration
 
 Goal
 ----
-Define a safe, non-destructive integration approach that allows the Gemini-generated React/Vite frontend to consume curriculum data produced by the canonical OSKS Python engine without replacing or modifying authoritative backend artifacts.
+Document the shipped, non-destructive integration that allows the React/Vite frontend to consume curriculum data produced by the canonical OSKS Python engine without replacing or modifying authoritative backend artifacts.
 
 Scope
 -----
-- Read-only inspection and specification only. No code changes to `osks/`.
-- Initial integration approach: static JSON export from Python engine consumed by SPA.
-- Future API boundary described but not implemented.
+- The v1.2 release is limited to the canonical modules `NET-101`, `NET-102`, and `LIN-102`.
+- The current integration uses static JSON exports from the Python engine consumed by the SPA.
+- No code changes to `osks/` are required for frontend consumption.
+- The future API boundary remains planned and is not implemented.
 
 Current system architecture
 ---------------------------
 - **Authoritative Backend (Python)**: `osks/` — contains the orchestrator (`osks/main.py`), generation engines (`osks/engines/`), curriculum (`osks/curriculum/master_curriculum.yaml`), templates, modules, QA, and tests. This is the single source of truth for content, metadata schema, and content generation.
-- **Frontend (Gemini / React/Vite)**: external project (not yet merged). Intended to become `frontend/` in the canonical repo; provides interactive presentation and client-side UX.
+- **Frontend (React/Vite)**: `frontend/` provides the shipped canonical curriculum viewer and client-side UX.
 - **Build/CI**: Python-centered `.github/workflows/ci.yml` runs backend verification and the static export bridge before building the frontend bundle. The exported JSON snapshots are copied into `frontend/public/api/v1/` as part of the CI pipeline.
 
 Authoritative source boundaries
@@ -26,9 +27,10 @@ Authoritative source boundaries
 
 Frontend responsibilities
 ------------------------
-- Consume exported, versioned, static JSON artifacts describing: curriculum index, module metadata, rendered module content (HTML or structured Markdown), lab metadata, and search index.
-- Provide interactive UI: navigation, search, module rendering, lab links, glossary, and references.
-- Render client-side routing and UI state; offline-capable caching of exported JSON is acceptable.
+- Consume exported, versioned, static JSON artifacts describing the curriculum index and canonical module metadata, outcomes, knowledge-graph references, and evidence sources.
+- Provide the shipped curriculum navigation and module detail view for `NET-101`, `NET-102`, and `LIN-102`.
+- Represent unavailable product data honestly rather than fabricating lessons, progress, XP, quizzes, operational labs, threat feeds, knowledge articles, or learner profiles.
+- Render client-side UI state; offline-capable caching of exported JSON is acceptable.
 
 Backend responsibilities
 -----------------------
@@ -36,12 +38,12 @@ Backend responsibilities
 - Continue to run generation pipeline (scaffold, research, writer, QA) to produce canonical artifacts.
 - Provide a non-destructive exporter from the existing pipeline that emits versioned JSON files (see Curriculum export below). The exporter is implemented in `osks/engines/exporter.py` and is in active use for the static export bridge workflow.
 
-Curriculum data flow (spec)
----------------------------
+Curriculum data flow (shipped)
+-------------------------------
 1. Author edits `osks/curriculum/master_curriculum.yaml` and module source files under `osks/modules/` via the established pipeline.
 2. The canonical pipeline generates module artifacts (Markdown, chapter.md, research.md, etc.).
-3. A designated exporter reads canonical artifacts and `ModuleMetadata` schema objects and emits a stable, versioned JSON bundle under `osks/exported/` or `frontend/public/api/` (for consumption by SPA). The export format must be versioned (e.g., `v1`) and include a manifest with timestamp and `generator_version`.
-4. The SPA in `frontend/` consumes these JSON files at build-time or runtime (prefer build-time for initial integration), without requiring a live backend API.
+3. The exporter reads canonical artifacts and `ModuleMetadata` schema objects and emits a stable, versioned JSON bundle under `osks/exported/v1/`; the CI bridge copies it to `frontend/public/api/v1/`. The export includes a manifest with timestamp and generator metadata.
+4. The SPA in `frontend/` loads these JSON files at runtime from the static site path, without requiring a live backend API.
 
 master_curriculum.yaml as source of truth
 ----------------------------------------
@@ -49,13 +51,12 @@ master_curriculum.yaml as source of truth
 
 Python → exported structured data → frontend architecture
 --------------------------------------------------------
-- Export artifact types (initial set):
+- Export artifact types currently shipped:
   - `curriculum-index.v1.json` — volumes, chapters, module ids, titles, prerequisites
-  - `module-<ID>.v1.json` — module metadata (per `ModuleMetadata`), plus rendered HTML fragment and raw markdown
-  - `labs.v1.json` — lab metadata and references
-  - `search-index.v1.json` — pre-built search index (optional; can reuse MkDocs search artifacts)
+  - `module-<ID>.v1.json` — canonical module metadata, outcomes, knowledge-graph references, evidence sources, and exported rendered content fields
   - `manifest.json` — export metadata (timestamp, version, generator hash)
 - Files are written to `osks/exported/v1/` and copied to `frontend/public/api/v1/` by the CI/static-export bridge before the frontend build runs.
+- The current frontend contract consumes the index and module exports. Lab operations, search, and other product datasets are not claimed as shipped functionality.
 
 Static JSON export as preferred initial method
 ----------------------------------------------
@@ -92,9 +93,11 @@ Testing and acceptance criteria
 Decision #6: v1.2 release scope
 -------------------------------
 - The foundation/integration release scope for OSKS v1.2 is intentionally limited to the canonical modules `NET-101`, `NET-102`, and `LIN-102` and is not claimed as a complete curriculum.
-- This scope is tracked as the current foundation/integration delivery target; the exported frontend bundle reflects exactly those canonical IDs and no fabricated placeholders.
-- The exporter implementation and export bridge were introduced during the integration phase and are now active as part of the build pipeline; this is not treated as an always-correct historical artifact claim.
-- Manual acceptance: SPA in `frontend/` can read `osks/exported/v1/curriculum-index.v1.json` and render module list.
+- This scope is shipped and verified; the exported frontend bundle reflects exactly those canonical IDs and no fabricated placeholders.
+- The exporter implementation and export bridge are active as part of the build pipeline.
+- Manual acceptance: the SPA in `frontend/` reads the static export and renders the module list and canonical module detail view.
+- Intentionally unavailable in v1.2: lesson-stage navigation, learner progress, XP, quizzes, interactive diagrams, operational labs, threat intelligence, knowledge-base articles, profiles, achievements, notifications, and community data.
+- Planned for future phases: optional API endpoints and any additional curriculum or product systems, subject to explicit scope approval.
 
 Rollback strategy
 -----------------
@@ -103,5 +106,5 @@ Rollback strategy
 
 Open issues
 -----------
-- Exact export schema needs definition in `plan.md` and `tasks.md`.
-- CI process for copying `osks/exported/` into `frontend/public/api/` must be designed later.
+- The optional API boundary remains future work; the shipped release uses static exports.
+- Additional curriculum domains and product systems remain future-phase candidates and are not current release requirements.
