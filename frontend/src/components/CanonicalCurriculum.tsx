@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, ExternalLink, FileText, FlaskConical, Network, ShieldCheck, Tag } from 'lucide-react';
 import type { CanonicalModuleViewModel } from '../types';
+import { NetworkingHubLauncher } from '../osks2/networking/NetworkingHubLauncher';
 
 interface CurriculumProps {
   modules: CanonicalModuleViewModel[];
@@ -51,6 +52,7 @@ const ModuleDetail: React.FC<{ module: CanonicalModuleViewModel }> = ({ module }
     <div className="grid gap-4 sm:grid-cols-2"><ValueList title="Prerequisites" values={module.prerequisites} empty="No prerequisites listed." /><ValueList title="Next topics" values={module.nextTopics} empty="No next topics listed." /><ValueList title="Glossary terms" values={module.glossaryTerms} empty="No glossary terms listed." /><ValueList title="MITRE references" values={module.mitreReferences} empty="No MITRE references listed." /></div>
     <section className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4"><h3 className="flex items-center gap-2 text-sm font-bold text-amber-200"><FlaskConical size={15} /> Canonical lab references</h3>{module.labReferences.length > 0 ? <ul className="mt-3 space-y-1 text-sm text-amber-100">{module.labReferences.map(reference => <li key={reference}>{reference} <span className="text-amber-300/70">— metadata unavailable in export v1</span></li>)}</ul> : <p className="mt-2 text-sm text-slate-500">No lab references listed.</p>}</section>
     <section className="rounded-xl border border-white/10 p-4"><h3 className="flex items-center gap-2 text-sm font-bold text-white"><FileText size={15} className="text-sky-400" /> Evidence sources</h3><ul className="mt-3 space-y-2 text-sm">{module.evidenceSources.map(source => <li key={source.id}><span className="font-mono text-sky-300">{source.id}</span> <span className="text-slate-400">({source.type}, {source.authority})</span>{source.uri && <a className="ml-2 inline-flex text-sky-400 hover:underline" href={source.uri} target="_blank" rel="noreferrer">source <ExternalLink size={12} /></a>}</li>)}</ul></section>
+    {(module.id === 'NET-101' || module.id === 'NET-102') && <NetworkingHubLauncher moduleId={module.id} />}
     <p className="flex items-center gap-2 text-xs text-slate-500"><Network size={14} /> No stage, lesson, XP, learner-progress, or operational-lab data is represented as it is not part of the canonical export.</p>
   </article>
 );

@@ -1,0 +1,188 @@
+{
+  "application": "OSKS Networking Learning Hub",
+  "version": "1.0.0",
+  "packageVersion": "2026.11",
+  "schemaVersion": "osks-networking-hub/v1",
+  "status": "supplementary-frontend-experience",
+  "description": "Local-first, self-contained networking learning path containing ten chapters and ten deterministic educational simulators.",
+  "canonicalCurriculum": {
+    "sourceOfTruth": "osks/curriculum/master_curriculum.yaml",
+    "exportContract": "osks-export/v1",
+    "chapter": "ch_networking",
+    "modules": [
+      {
+        "id": "NET-101",
+        "title": "TCP/IP Protocol Mechanics & Session Handshakes",
+        "topicNumbers": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ]
+      },
+      {
+        "id": "NET-102",
+        "title": "IP Addressing, Subnetting, and Packet Analysis",
+        "topicNumbers": [
+          2,
+          9
+        ]
+      }
+    ]
+  },
+  "principles": {
+    "noNewCanonicalModuleIds": true,
+    "noCanonicalYamlChanges": true,
+    "noBackendChanges": true,
+    "noLiveNetworkSimulation": true,
+    "noExternalRuntimeDependencies": true,
+    "localProgressOnly": true,
+    "analytics": "off"
+  },
+  "topics": [
+    {
+      "n": 1,
+      "slug": "osi-tcpip",
+      "title": "OSI & TCP/IP Packet Architecture",
+      "area": "Fundamentals",
+      "module": "NET-101",
+      "mapping": "Core foundation",
+      "objective": "Trace encapsulation and decapsulation from application data to frames and bits.",
+      "sim": "01-OSI-TCPIP",
+      "chapter": "Network-Fundamentals.md",
+      "contentPath": "content/topic-01.md",
+      "simulatorPath": "simulators/osi-tcpip/index.html",
+      "pagePath": "topics/topic-01.html"
+    },
+    {
+      "n": 2,
+      "slug": "ip-addressing",
+      "title": "IP Addressing & Subnetting",
+      "area": "Fundamentals",
+      "module": "NET-102",
+      "mapping": "Direct curriculum alignment",
+      "objective": "Calculate IPv4 network boundaries, usable ranges, broadcasts and subnet relationships.",
+      "sim": "02-IP-Addressing-Subnet-Masking",
+      "chapter": "IP-Addressing-Subnet-Masking.md",
+      "contentPath": "content/topic-02.md",
+      "simulatorPath": "simulators/ip-addressing/index.html",
+      "pagePath": "topics/topic-02.html"
+    },
+    {
+      "n": 3,
+      "slug": "switching-layer2",
+      "title": "Switching & Layer 2 Technologies",
+      "area": "Fundamentals",
+      "module": "NET-101",
+      "mapping": "Supplementary networking lesson",
+      "objective": "Follow MAC learning, frame forwarding, VLAN boundaries and Layer 2 failure modes.",
+      "sim": "03-Switching-Layer2-Topologies",
+      "chapter": "Switching-Layer2-Topologies.md",
+      "contentPath": "content/topic-03.md",
+      "simulatorPath": "simulators/switching-layer2/index.html",
+      "pagePath": "topics/topic-03.html"
+    },
+    {
+      "n": 4,
+      "slug": "dns-dhcp",
+      "title": "Core Infrastructure Services \u2014 DNS & DHCP",
+      "area": "Network Services",
+      "module": "NET-101",
+      "mapping": "Supplementary networking lesson",
+      "objective": "Walk through DHCP lease negotiation and DNS resolution stages.",
+      "sim": "04-DNS-DHCP-Core-Services",
+      "chapter": "Core-Infrastructure-Services-DNS-DHCP.md",
+      "contentPath": "content/topic-04.md",
+      "simulatorPath": "simulators/dns-dhcp/index.html",
+      "pagePath": "topics/topic-04.html"
+    },
+    {
+      "n": 5,
+      "slug": "routing-gateway",
+      "title": "Routing & Gateway Configuration",
+      "area": "Network Architecture",
+      "module": "NET-101",
+      "mapping": "Supplementary networking lesson",
+      "objective": "Explain route selection, next-hop resolution and gateway forwarding.",
+      "sim": "05-Routing-Gateway-Configuration",
+      "chapter": "Routing-Gateway-Configuration.md",
+      "contentPath": "content/topic-05.md",
+      "simulatorPath": "simulators/routing-gateway/index.html",
+      "pagePath": "topics/topic-05.html"
+    },
+    {
+      "n": 6,
+      "slug": "topology-architecture",
+      "title": "Network Topology & Architecture",
+      "area": "Network Architecture",
+      "module": "NET-101",
+      "mapping": "Supplementary networking lesson",
+      "objective": "Assess topology, segmentation, redundancy and single points of failure.",
+      "sim": "06-Network-Topology-Architecture",
+      "chapter": "Network-Topology-and-Architecture.md",
+      "contentPath": "content/topic-06.md",
+      "simulatorPath": "simulators/topology-architecture/index.html",
+      "pagePath": "topics/topic-06.html"
+    },
+    {
+      "n": 7,
+      "slug": "network-devices",
+      "title": "Network Devices & Infrastructure",
+      "area": "Network Architecture",
+      "module": "NET-101",
+      "mapping": "Supplementary networking lesson",
+      "objective": "Distinguish switching, routing, wireless, firewall and monitoring decisions.",
+      "sim": "07-Network-Devices-Infrastructure",
+      "chapter": "Network-Devices-and-Infrastructure.md",
+      "contentPath": "content/topic-07.md",
+      "simulatorPath": "simulators/network-devices/index.html",
+      "pagePath": "topics/topic-07.html"
+    },
+    {
+      "n": 8,
+      "slug": "protocols-services",
+      "title": "Network Protocols & Services",
+      "area": "Network Services",
+      "module": "NET-101",
+      "mapping": "Supplementary networking lesson",
+      "objective": "Relate service behaviour, ports and packet exchanges to security controls.",
+      "sim": "08-Network-Protocols-and-Services",
+      "chapter": "Network-Protocols-and-Services.md",
+      "contentPath": "content/topic-08.md",
+      "simulatorPath": "simulators/protocols-services/index.html",
+      "pagePath": "topics/topic-08.html"
+    },
+    {
+      "n": 9,
+      "slug": "wireshark-analysis",
+      "title": "Network Traffic Analysis \u2014 Wireshark Deep Dive",
+      "area": "Traffic Analysis",
+      "module": "NET-102",
+      "mapping": "Direct curriculum alignment",
+      "objective": "Capture, filter and interpret packet evidence without confusing symptoms with causes.",
+      "sim": "09-Wireshark-Traffic-Analysis",
+      "chapter": "Network-Traffic-Analysis-Wireshark-Deep-Dive.md",
+      "contentPath": "content/topic-09.md",
+      "simulatorPath": "simulators/wireshark-analysis/index.html",
+      "pagePath": "topics/topic-09.html"
+    },
+    {
+      "n": 10,
+      "slug": "perimeter-defence",
+      "title": "Network Security Controls & Perimeter Defence",
+      "area": "Perimeter Security",
+      "module": "NET-101",
+      "mapping": "Advanced supplementary lesson",
+      "objective": "Evaluate ACLs, stateful firewalls, NAT, segmentation, IDS/IPS and perimeter logs.",
+      "sim": "10-Network-Security-Controls-Perimeter-Defence",
+      "chapter": "Network-Security-Controls-and-Perimeter-Defence.md",
+      "contentPath": "content/topic-10.md",
+      "simulatorPath": "simulators/perimeter-defence/index.html",
+      "pagePath": "topics/topic-10.html"
+    }
+  ]
+}

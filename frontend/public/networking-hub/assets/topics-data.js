@@ -1,0 +1,122 @@
+window.OSKS_NETWORK_TOPICS = [
+  {
+    "n": 1,
+    "slug": "osi-tcpip",
+    "title": "OSI & TCP/IP Packet Architecture",
+    "area": "Fundamentals",
+    "module": "NET-101",
+    "mapping": "Core foundation",
+    "objective": "Trace encapsulation and decapsulation from application data to frames and bits.",
+    "sim": "01-OSI-TCPIP",
+    "chapter": "Network-Fundamentals.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/01-Network-Fundamentals/Network-Fundamentals.md"
+  },
+  {
+    "n": 2,
+    "slug": "ip-addressing",
+    "title": "IP Addressing & Subnetting",
+    "area": "Fundamentals",
+    "module": "NET-102",
+    "mapping": "Direct curriculum alignment",
+    "objective": "Calculate IPv4 network boundaries, usable ranges, broadcasts and subnet relationships.",
+    "sim": "02-IP-Addressing-Subnet-Masking",
+    "chapter": "IP-Addressing-Subnet-Masking.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/01-Network-Fundamentals/IP-Addressing-Subnetting-CIDR.md"
+  },
+  {
+    "n": 3,
+    "slug": "switching-layer2",
+    "title": "Switching & Layer 2 Technologies",
+    "area": "Fundamentals",
+    "module": "NET-101",
+    "mapping": "Supplementary networking lesson",
+    "objective": "Follow MAC learning, frame forwarding, VLAN boundaries and Layer 2 failure modes.",
+    "sim": "03-Switching-Layer2-Topologies",
+    "chapter": "Switching-Layer2-Topologies.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/01-Network-Fundamentals/Switching-Layer-2-Technologies.md"
+  },
+  {
+    "n": 4,
+    "slug": "dns-dhcp",
+    "title": "Core Infrastructure Services — DNS & DHCP",
+    "area": "Network Services",
+    "module": "NET-101",
+    "mapping": "Supplementary networking lesson",
+    "objective": "Walk through DHCP lease negotiation and DNS resolution stages.",
+    "sim": "04-DNS-DHCP-Core-Services",
+    "chapter": "Core-Infrastructure-Services-DNS-DHCP.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/02-Network-Architecture/Core-Infrastructure-Services-DHCP-DNS.md"
+  },
+  {
+    "n": 5,
+    "slug": "routing-gateway",
+    "title": "Routing & Gateway Configuration",
+    "area": "Network Architecture",
+    "module": "NET-101",
+    "mapping": "Supplementary networking lesson",
+    "objective": "Explain route selection, next-hop resolution and gateway forwarding.",
+    "sim": "05-Routing-Gateway-Configuration",
+    "chapter": "Routing-Gateway-Configuration.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/02-Network-Architecture/Routing-Gateway-Configuration.md"
+  },
+  {
+    "n": 6,
+    "slug": "topology-architecture",
+    "title": "Network Topology & Architecture",
+    "area": "Network Architecture",
+    "module": "NET-101",
+    "mapping": "Supplementary networking lesson",
+    "objective": "Assess topology, segmentation, redundancy and single points of failure.",
+    "sim": "06-Network-Topology-Architecture",
+    "chapter": "Network-Topology-and-Architecture.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/02-Network-Architecture/Network-Topology-and-Architecture.md"
+  },
+  {
+    "n": 7,
+    "slug": "network-devices",
+    "title": "Network Devices & Infrastructure",
+    "area": "Network Architecture",
+    "module": "NET-101",
+    "mapping": "Supplementary networking lesson",
+    "objective": "Distinguish switching, routing, wireless, firewall and monitoring decisions.",
+    "sim": "07-Network-Devices-Infrastructure",
+    "chapter": "Network-Devices-and-Infrastructure.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/02-Network-Architecture/Network-Devices-and-Infrastructure.md"
+  },
+  {
+    "n": 8,
+    "slug": "protocols-services",
+    "title": "Network Protocols & Services",
+    "area": "Network Services",
+    "module": "NET-101",
+    "mapping": "Supplementary networking lesson",
+    "objective": "Relate service behaviour, ports and packet exchanges to security controls.",
+    "sim": "08-Network-Protocols-and-Services",
+    "chapter": "Network-Protocols-and-Services.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/02-Network-Architecture/Network-Protocols-and-Services.md"
+  },
+  {
+    "n": 9,
+    "slug": "wireshark-analysis",
+    "title": "Network Traffic Analysis — Wireshark Deep Dive",
+    "area": "Traffic Analysis",
+    "module": "NET-102",
+    "mapping": "Direct curriculum alignment",
+    "objective": "Capture, filter and interpret packet evidence without confusing symptoms with causes.",
+    "sim": "09-Wireshark-Traffic-Analysis",
+    "chapter": "Network-Traffic-Analysis-Wireshark-Deep-Dive.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/02-Network-Architecture/Network-Traffic-Analysis-Wireshark-Deep-Dive.md"
+  },
+  {
+    "n": 10,
+    "slug": "perimeter-defence",
+    "title": "Network Security Controls & Perimeter Defence",
+    "area": "Perimeter Security",
+    "module": "NET-101",
+    "mapping": "Advanced supplementary lesson",
+    "objective": "Evaluate ACLs, stateful firewalls, NAT, segmentation, IDS/IPS and perimeter logs.",
+    "sim": "10-Network-Security-Controls-Perimeter-Defence",
+    "chapter": "Network-Security-Controls-and-Perimeter-Defence.md",
+    "githubUrl": "https://github.com/YoganandhaNamana/November-2026-Security-Testing-Portfolio/blob/main/01-Network-VAPT/03-Perimeter-Security/Network-Security-Controls-and-Perimeter-Defence.md"
+  }
+];
